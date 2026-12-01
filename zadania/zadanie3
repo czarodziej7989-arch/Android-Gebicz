@@ -8,6 +8,7 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="64dp"
         android:orientation="vertical"
+        android:background="#CC121212"
         android:padding="16dp">
         <TextView
             android:id="@+id/tvInfo"
@@ -15,18 +16,14 @@
             android:layout_height="wrap_content"
             android:textAlignment="center"
             android:text="100%"
-            android:background="#FF010101"
             android:textColor="#FFFFFF"
             android:textSize="32sp" />
-
         <SeekBar
             android:id="@+id/seekAlpha"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:max="100"
             android:progress="100" />
-
-
         <View
             android:id="@+id/kwadrat"
             android:layout_width="match_parent"
@@ -42,8 +39,10 @@
             android:text="-10"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"/>
+
     </LinearLayout>
 </FrameLayout> 
+
 package com.example.myapplication;
 
 import android.graphics.Color;
@@ -63,15 +62,12 @@ import androidx.core.graphics.ColorUtils;
 public class MainActivity extends AppCompatActivity {
     private static final int BASE_COLOR = Color.parseColor("#FFFFF");
     private static final int KWADRAT_BASE_COLOR = Color.parseColor("#AA00BB");
-
     private TextView tvInfo;
     private SeekBar seekAlpha;
     private View kwadrat;
     private Button dodaj10;
     private Button odejmij10;
     private int kwadratAlpha = 255;
-
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -82,7 +78,6 @@ public class MainActivity extends AppCompatActivity {
         kwadrat = findViewById(R.id.kwadrat);
         dodaj10 = findViewById(R.id.dodaj10);
         odejmij10 = findViewById(R.id.odejmij10);
-
 
         seekAlpha.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             @Override
@@ -109,7 +104,6 @@ public class MainActivity extends AppCompatActivity {
         });
 
     }
-
     private void applyAlpha(int percent) {
         int alpha = Color.alpha(BASE_COLOR) * percent / 100;
         tvInfo.setTextColor(ColorUtils.setAlphaComponent(BASE_COLOR, alpha));
